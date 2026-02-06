@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GenAI Curriculum Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>GenAI Curriculum Generator</h1>
+    <p class="subtitle">AI-powered educational curriculum design with IBM Granite 3.3 2B (via Ollama)</p>
+
+    <form id="curriculum-form">
+      <label>Skill <input name="skill" required placeholder="Machine Learning"></label>
+      <label>Education Level
+        <select name="education_level" required>
+          <option value="Diploma">Diploma</option>
+          <option value="BTech">BTech</option>
+          <option value="Masters" selected>Masters</option>
+          <option value="Certification">Certification</option>
+        </select>
+      </label>
+      <label>Semesters <input type="number" name="semesters" min="1" max="8" value="4" required></label>
+      <label>Weekly Hours <input type="number" name="weekly_hours" min="5" max="40" value="24" required></label>
+      <label>Industry Focus <input name="industry_focus" required placeholder="AI R&D"></label>
+      <button type="submit">Generate Curriculum</button>
+    </form>
+
+    <section id="actions" class="hidden">
+      <button id="pdf-btn">Export PDF</button>
+    </section>
+
+    <section id="results"></section>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
